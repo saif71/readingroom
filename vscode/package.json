@@ -1,0 +1,113 @@
+{
+  "name": "readingroom",
+  "displayName": "Reading Room",
+  "description": "Zero-config doc browser for your codebase — every .md, .txt, image and PDF in one clean UI, with a dashboard for agent instructions, skills and AI commits.",
+  "version": "0.1.0",
+  "publisher": "saif71",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/extension.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saif71/readingroom.git",
+    "directory": "vscode"
+  },
+  "homepage": "https://github.com/saif71/readingroom",
+  "bugs": {
+    "url": "https://github.com/saif71/readingroom/issues"
+  },
+  "keywords": [
+    "markdown",
+    "docs",
+    "documentation",
+    "viewer",
+    "browser"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "readingroom.open",
+        "title": "Reading Room: Open"
+      },
+      {
+        "command": "readingroom.openActive",
+        "title": "Reading Room: Open Current File"
+      },
+      {
+        "command": "readingroom.openFile",
+        "title": "Open in Reading Room",
+        "icon": "$(book)"
+      },
+      {
+        "command": "readingroom.stop",
+        "title": "Reading Room: Stop Server"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "readingroom.openFile",
+          "when": "resourceExtname =~ /^\\.(md|markdown|txt|png|jpe?g|webp|gif|avif|svg|pdf)$/i",
+          "group": "navigation@100"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "readingroom.openFile",
+          "when": "resourceExtname =~ /^\\.(md|markdown|txt|png|jpe?g|webp|gif|avif|svg|pdf)$/i",
+          "group": "navigation@100"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "readingroom.openFile",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Reading Room",
+      "properties": {
+        "readingroom.openIn": {
+          "type": "string",
+          "enum": [
+            "simpleBrowser",
+            "externalBrowser"
+          ],
+          "enumDescriptions": [
+            "Open inside VS Code using the Simple Browser panel",
+            "Open in your default external browser"
+          ],
+          "default": "simpleBrowser",
+          "description": "Where Reading Room opens."
+        },
+        "readingroom.port": {
+          "type": "number",
+          "default": 9345,
+          "minimum": 0,
+          "maximum": 65535,
+          "description": "Preferred port for the Reading Room server. If it is taken, the next free port is used."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "node --check src/extension.js",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "readingroom": "^0.8.0"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.0.0"
+  }
+}
