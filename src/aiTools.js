@@ -1,7 +1,20 @@
 import { constants, accessSync, statSync } from "node:fs";
 import path from "node:path";
 import { userInfo } from "node:os";
-import pty from "node-pty";
+import { createRequire } from "node:module";
+
+/**
+ * node-pty is a native module with no Linux prebuild, so importing it eagerly
+ * would crash the whole server where the binary can't be loaded (e.g. a VSIX
+ * packaged on one platform and run on another). Load it on first use instead,
+ * so only the terminal tool degrades. Callers wrap this in try/catch.
+ */
+const require = createRequire(import.meta.url);
+let pty;
+function loadPty() {
+  if (!pty) pty = require("node-pty");
+  return pty;
+}
 
 export const AI_TOOLS = [
   {
@@ -103,7 +116,7 @@ export function startAiPty(id, cwd) {
     binary = executable(tool.command);
     if (!binary) throw new Error(`${tool.name} is not installed`);
   }
-  return pty.spawn(binary, [], {
+  return loadPty().spawn(binary, [], {
     cwd,
     cols: 80,
     rows: 24,
